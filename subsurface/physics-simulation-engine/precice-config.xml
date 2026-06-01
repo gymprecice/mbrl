@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<precice-configuration>
+  <log>
+    <sink
+      filter="%Severity% > debug and %Rank% = 0"
+      format="---[precice] %ColorizedSeverity% %Message%"
+      enabled="true" />
+  </log>
+
+  <solver-interface dimensions="2">
+    <data:scalar name="control-values" />
+
+    <mesh name="Fluid-Mesh">
+      <use-data name="control-values" />
+    </mesh>
+
+    <mesh name="Controller-Mesh">
+      <use-data name="control-values" />
+    </mesh>
+
+    <participant name="Fluid">
+      <use-mesh name="Fluid-Mesh" provide="yes" />
+      <use-mesh name="Controller-Mesh" from="Controller" />
+      <read-data name="control-values" mesh="Fluid-Mesh" />
+      <mapping:nearest-neighbor
+        direction="read"
+        from="Controller-Mesh"
+        to="Fluid-Mesh"
+        constraint="consistent" />
+    </participant>
+
+    <participant name="Controller">
+      <use-mesh name="Controller-Mesh" provide="yes" />
+      <use-mesh name="Fluid-Mesh" from="Fluid"/>
+      <write-data name="control-values" mesh="Controller-Mesh" />
+    </participant>
+
+    <m2n:sockets from="Controller" to="Fluid" exchange-directory=""  />
+    <!-- make sure it is serial explicit otherwise the last step is not processed-->
+    <coupling-scheme:serial-explicit>
+      <max-time value="2880.0" />
+      <time-window-size value="90.0" valid-digits="1" />
+      <participants first="Controller" second="Fluid"/>
+      <exchange data="control-values" mesh="Controller-Mesh" from="Controller" to="Fluid" initialize="False"/>
+    </coupling-scheme:serial-explicit>
+  </solver-interface>
+</precice-configuration>
