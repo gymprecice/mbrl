@@ -1,0 +1,21 @@
+# --- Run output directories ---
+gymprecice-run/
+**/wandb/
+**/precice-run/
+**/precice-exchange-directory-*/
+
+# --- Console / training logs ---
+*.log
+nohup.out
+result_mbpo_*
+result_pets_*
+results_ppo_*
+
+# --- preCICE event summaries ---
+precice-*-events-summary.log
+
+# --- Python / IDE / OS cruft ---
+__pycache__/
+*.pyc
+.idea/
+.DS_Store

@@ -119,7 +119,7 @@ class Args:
 
 
 if __name__ == "__main__":
-    environment_config = make_result_dir()
+    environment_config = make_result_dir(time_stamped=False, suffix="eval_trained_pets")
     args = tyro.cli(Args)
     args.num_updates = args.num_steps // args.max_episode_steps
     run_name = (f'Eval_plan_{args.planning_horizon}_elite_{args.elite_ratio}_'

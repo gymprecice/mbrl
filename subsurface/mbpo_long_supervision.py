@@ -840,7 +840,7 @@ if __name__ == '__main__':
         try:
             import wandb
 
-            run_name = ('mbpo_san_entropy1.5x_rollout3_update5_'+time.strftime('%m-%d-%H-%M', time.localtime()))
+            run_name = ('mbpo_'+time.strftime('%m-%d-%H-%M', time.localtime()))
             wandb_recorder = wandb.init(
                 project=args.wandb_project_name,
                 # entity=args.wandb_entity,

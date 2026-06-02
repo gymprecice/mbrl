@@ -147,7 +147,7 @@ if __name__ == '__main__':
     act_dim = np.prod(act_shape)
 
     agent = SAC(args, device, obs_dim, act_dim, args.hidden_dim, envs.single_action_space, args.q_lr, args.policy_lr,
-                target_update_interval=args.target_update_interval, gamma=args.gamma, tau=args.tau,
+                target_update_interval=args.target_update_interval, policy_frequency=1, gamma=args.gamma, tau=args.tau,
                 alpha=args.alpha, automatic_entropy_tuning=args.autotune)
     dynamic_model = Gaussian_NN(args.device, args.ensemble_size, args.num_elites, args.num_neurons,
                                 args.hidden_layers, obs_shape, act_shape, args.learned_reward, args.reward_weight)
@@ -189,7 +189,7 @@ if __name__ == '__main__':
             pressure_all.append(reshaped_array[:, 12:])
 
         print(f'Log: Env steps: {global_step + args.initialize_steps}, '
-              f'Total reward: {int(total_reward) / args.max_episode_steps:.6f}')
+              f'Total reward: {float(total_reward) / args.max_episode_steps:.6f}')
         if update % 30 == 0:
             save_mbpo(agent, update)
 
